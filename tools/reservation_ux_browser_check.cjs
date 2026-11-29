@@ -44,6 +44,8 @@ function fixture(){const v=structuredClone(source);v.lastSuccessfulSyncAt='2026-
    }
    if(width===390){
      // Calendar-only primary journey, alternate enquiry and rolling two-month limits.
+     assert.equal(await page.locator('#cf-content + .cf-offer').count(), 1,
+       'scheduled classes precede the alternative enquiry');
      assert.equal(await page.locator('[data-cf-mode="join"]').isHidden(),true);
      assert.equal(await page.locator('[data-cf-mode="request"]').isVisible(),true);
      assert.equal(await page.locator('#cf-prev').isDisabled(),true);
@@ -51,6 +53,8 @@ function fixture(){const v=structuredClone(source);v.lastSuccessfulSyncAt='2026-
      assert.equal(await page.locator('[data-cf-date="2026-11-02"]').isEnabled(),true);
      await page.locator('[data-cf-mode="request"]').click();
      await page.locator('#cf-request-date').waitFor();
+     assert.equal(await page.locator('.cf-offer + #cf-content').count(), 1,
+       'the return link precedes the enquiry form');
      assert.equal(await page.locator('[data-cf-mode="request"]').isHidden(),true);
      await page.locator('[data-cf-mode="join"]').click();
      await page.locator('#cf-calendar').waitFor();
