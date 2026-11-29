@@ -1,8 +1,15 @@
 {
   "schema_version": 1,
   "source": "https://rhythmspeaker.hatenablog.com/rss",
-  "updated_at": "2026-11-28T12:10:57.529384+00:00",
+  "updated_at": "2026-11-29T12:24:25.057983+00:00",
   "entries": [
+    {
+      "title": "タイマーは数字の大きさだけで選べる？ 音・光・振動と置き場所の確認メモ",
+      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/11/29/070000?utm_source=feed",
+      "summary": "金曜連載｜暮らしの道具検証室 測れることと、気づけることを分ける 時間を設定 → 終了に気づく → 止めて次へ 使う場所から、必要な機能を選びます。 こんにちは、リズムタプ太郎です。タイマーの数字は読みやすいのに、作業に集中すると終了に気づかない。逆に、静かな部屋ではアラームを鳴らしにくい。買うときは表示だけでなく、 ",
+      "published": "Sun, 29 Nov 2026 07:00:00 +0900",
+      "product_ids": []
+    },
     {
       "title": "映画は音だけでも見えてくる？ せりふ・音楽・周囲の音で一場面を味わう",
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/11/28/070000?utm_source=feed",
@@ -206,13 +213,6 @@
       "url": "https://rhythmspeaker.hatenablog.com/entry/weekly-discoveries-20261101?utm_source=feed",
       "summary": "日曜連載｜タプ太郎の週刊ベスト発見 #01 2026年11月1日号｜対象期間：10月26日〜31日 暮らしの道具も、音楽も、小さな好奇心から。第0号の当ブログ制作・AI生成イラストを再掲しています。 こんにちは、リズムタプ太郎です。日曜日は、一週間の発見を振り返る時間。忙しくて読み逃した記事も、気になるテーマからひとつ",
       "published": "Sun, 01 Nov 2026 07:00:00 +0900",
-      "product_ids": []
-    },
-    {
-      "title": "ジャズを「リズム」から聴いてみよう｜同じ30秒を三回楽しむ入門",
-      "url": "https://rhythmspeaker.hatenablog.com/entry/jazz-rhythm-listening-first-step?utm_source=feed",
-      "summary": "KORG(コルグ) メトロノーム MA-2 BKRD ブラックレッド 吹奏楽 ブラスバンド オーケストラ ギター 声楽 アカペラ 個人練習に最適 100時間連続稼働 軽量 コンパクト KORG(コルグ) Amazon 土曜連載｜音楽と文化の発見ノート #01 音の重なりに耳を向ける、土曜日のジャズ時間。AI生成のイメー",
-      "published": "Sat, 31 Oct 2026 07:00:00 +0900",
       "product_ids": []
     }
   ]
