@@ -40,6 +40,11 @@
     let products = [];
     let features = [];
     let loadState = 'READY';
+    // Start the blog feed fetch in parallel with the catalog fetch below;
+    // it is only consumed after the catalog has been adapted.
+    const feedPromise = fetch('./blog-feed.json', {cache:'no-cache'})
+      .then(res => (res.ok ? res.json() : null))
+      .catch(() => null);
     try {
       const response = await fetch('./catalog.json', {cache:'no-cache'});
       if (!response.ok) throw Error('Cannot load Shoten catalog');
@@ -72,19 +77,14 @@
     }
     const links = {'daily-handsoap-4l':['RS-P0050'],'headphones-commute-choice':['RS-P0002','RS-P0005','RS-P0012'],'portable-power-first-check':['RS-P0014'],'smartplug-first-home':['RS-P0015'],'mct-oil-quantity-choice':['RS-P0031'],'robot-vacuum':['RS-P0001'],'headphones':['RS-P0002','RS-P0005','RS-P0012','RS-P0013'],'portable-power':['RS-P0014']};
     const articles = editorial.articles.map(a=>({...a,products:(a.products?.length?a.products:(links[a.id]||[])).filter(id=>products.some(p=>p.id===id))}));
-    try {
-      const res = await fetch('./blog-feed.json',{cache:'no-cache'});
-      if (res.ok) {
-        const feed = await res.json();
-        if (feed.schema_version===1 && Array.isArray(feed.entries)) {
-          for (const entry of feed.entries.slice(0,40)) {
-            if (!entry || typeof entry.title!=='string' || !/^https:\/\/rhythmspeaker\.hatenablog\.com\/entry\//.test(entry.url)) continue;
-            const ids = Array.isArray(entry.product_ids)?entry.product_ids.filter(id=>products.some(p=>p.id===id)):[];
-            articles.push({id:'hatena-'+encodeURIComponent(entry.url.split('/').pop()),category:products.find(p=>ids.includes(p.id))?.category||'all',type:'ブログ',title:entry.title,excerpt:entry.summary||'タプ太郎の毎日ブログで続きを読む。',time:3,art:'editor',products:ids,lead:'',sections:[],last_checked_at:entry.published||'',externalUrl:entry.url,feature:false});
-          }
-        }
+    const feed = await feedPromise;
+    if (feed && feed.schema_version===1 && Array.isArray(feed.entries)) {
+      for (const entry of feed.entries.slice(0,40)) {
+        if (!entry || typeof entry.title!=='string' || !/^https:\/\/rhythmspeaker\.hatenablog\.com\/entry\//.test(entry.url)) continue;
+        const ids = Array.isArray(entry.product_ids)?entry.product_ids.filter(id=>products.some(p=>p.id===id)):[];
+        articles.push({id:'hatena-'+encodeURIComponent(entry.url.split('/').pop()),category:products.find(p=>ids.includes(p.id))?.category||'all',type:'ブログ',title:entry.title,excerpt:entry.summary||'タプ太郎の毎日ブログで続きを読む。',time:3,art:'editor',products:ids,lead:'',sections:[],last_checked_at:entry.published||'',externalUrl:entry.url,feature:false});
       }
-    } catch (_) { /* Keep the curated articles available. */ }
+    }
     return {...editorial, products, articles, features, loadState};
   }
 
