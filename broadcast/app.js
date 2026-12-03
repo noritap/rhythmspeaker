@@ -20,7 +20,7 @@
 
   const fetchJson = (file) => {
     if (!jsonCache.has(file)) {
-      jsonCache.set(file, fetch(dataUrl(file), { credentials: 'same-origin' })
+      jsonCache.set(file, fetch(dataUrl(file), { credentials: 'same-origin', cache: file === 'people.json' ? 'no-cache' : 'default' })
         .then((response) => {
           if (!response.ok) throw new Error(`Failed to load ${file}: ${response.status}`);
           return response.json();
