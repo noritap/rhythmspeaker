@@ -1,5 +1,5 @@
 import {todayJst,formatDate,discover,shiftMonth} from './domain.js';
-import {esc,card,calendar,emptyResults} from './components.js?v=20261128-1';
+import {esc,card,calendar,emptyResults} from './components.js?v=20261203-1';
 const $=s=>document.querySelector(s);
 const datasets={public:[]};
 const thisMonth=()=>todayJst().slice(0,7);
