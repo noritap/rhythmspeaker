@@ -101,7 +101,11 @@
     "episode_ids": [
       "ayako-004"
     ],
-    "portrait_fallback_url": "https://i.ytimg.com/vi/A06na3GDwKU/maxresdefault.jpg"
+    "portrait_fallback_url": "https://i.ytimg.com/vi/A06na3GDwKU/maxresdefault.jpg",
+    "portrait_url": "./assets/people/tomoyuki-hamamoto-portrait.webp",
+    "portrait_source_url": "https://www.youtube.com/watch?v=A06na3GDwKU&t=190s",
+    "portrait_usage_status": "VERIFIED",
+    "portrait_permission_basis": "2026-12-03に番組運営者が本人の利用許可を取得済みと確認。RSBN公開収録映像から本人の構図をトリミング。"
   },
   {
     "id": "tadashi-kato",
@@ -110,6 +114,10 @@
     "episode_ids": [
       "ayako-005"
     ],
-    "portrait_fallback_url": "https://i.ytimg.com/vi/Rm8IyGJaC0Y/maxresdefault.jpg"
+    "portrait_fallback_url": "https://i.ytimg.com/vi/Rm8IyGJaC0Y/maxresdefault.jpg",
+    "portrait_url": "./assets/people/tadashi-kato-portrait.webp",
+    "portrait_source_url": "https://www.youtube.com/watch?v=Rm8IyGJaC0Y&t=430s",
+    "portrait_usage_status": "VERIFIED",
+    "portrait_permission_basis": "2026-12-03に番組運営者が本人の利用許可を取得済みと確認。RSBN公開収録映像から本人の構図をトリミング。"
   }
 ]
