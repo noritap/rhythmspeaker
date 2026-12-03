@@ -1,8 +1,19 @@
 {
   "schema_version": 1,
   "source": "https://rhythmspeaker.hatenablog.com/rss",
-  "updated_at": "2026-11-30T14:14:50.048868+00:00",
+  "updated_at": "2026-12-03T02:56:47.275243+00:00",
   "entries": [
+    {
+      "title": "湿度計は数字だけで選べる？ 見る場所・置く場所・冬の乾燥対策の確認メモ",
+      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/03/080652?utm_source=feed",
+      "summary": "冬になると、部屋の乾燥が気になり始める。加湿器をつけるべきか、まず部屋の湿度を知りたい。そんなときに手に取るのが温湿度計だ。けれど、温湿度計は数字が並んでいるだけの道具に見えて、選ぶときに確認したい点がいくつかある。 まず、表示の見やすさ。SwitchBot 温湿度計Pro は温度・湿度・快適指数・日時を大きな画面にま",
+      "published": "Thu, 03 Dec 2026 08:06:52 +0900",
+      "product_ids": [
+        "RS-P0015",
+        "RS-P0044",
+        "RS-P0045"
+      ]
+    },
     {
       "title": "「あと30秒短ければ」が言える曲の作り方。発表会の曲づくりの話",
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/11/30/214631?utm_source=feed",
@@ -206,13 +217,6 @@
       "url": "https://rhythmspeaker.hatenablog.com/entry/tap-shoes-sound-mechanism?utm_source=feed",
       "summary": "水曜連載｜世界のタップダンス図鑑 #01 音の入口は、靴底と床の接点。AI生成のイメージで、実在商品の写真や構造の精密図ではありません。 こんにちは、リズムタプ太郎です。 タップダンスを見ていると、足元から軽やかな音が聞こえてきます。靴の中に鈴があるわけでも、床に音源が仕込まれているわけでもありません。では、あの「カッ",
       "published": "Wed, 04 Nov 2026 07:00:00 +0900",
-      "product_ids": []
-    },
-    {
-      "title": "立つとき、足裏のどこを感じていますか？姿勢を支える感覚のしくみ",
-      "url": "https://rhythmspeaker.hatenablog.com/entry/foot-sole-standing-awareness?utm_source=feed",
-      "summary": "火曜連載｜からだの不思議研究室 #01 PR・広告｜この記事にはアフィリエイト広告が含まれています。Amazonのアソシエイトとして、リズムスピーカー商店は適格販売により収入を得ています。 床との接点に、少し意識を向ける。AI生成のイメージで、実際の教室写真や医学的な姿勢評価図ではありません。 こんにちは、リズムタプ太",
-      "published": "Tue, 03 Nov 2026 07:00:00 +0900",
       "product_ids": []
     }
   ]
