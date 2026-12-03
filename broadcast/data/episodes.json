@@ -380,5 +380,87 @@
       }
     ],
     "event_id": null
+  },
+  {
+    "id": "ayako-005",
+    "program": "ayako-no-heya",
+    "episode_number": 5,
+    "title": "加藤忠 × 宇川彩子｜スラッシュメタル・シャッフルから脱力へ",
+    "guest_ids": [
+      "tadashi-kato"
+    ],
+    "published": "2026-11-28",
+    "duration": "42:44",
+    "youtube_id": "Rm8IyGJaC0Y",
+    "youtube_url": "https://youtu.be/Rm8IyGJaC0Y",
+    "thumbnail_url": "https://i.ytimg.com/vi/Rm8IyGJaC0Y/maxresdefault.jpg",
+    "summary": "タップダンサー・加藤忠さんを迎え、主宰する「BE-CRAZY」の歩みと、力を抜いて踊るための新たな挑戦を聞きます。24歳でタップを始めた頃の「スラッシュメタル」シャッフルと、今取り組むスイングするシャッフルを、実演で聴き比べます。「あやこのインプロ講座 プチ」では、裏拍から次の小節へ音をつなぎ、即興のグルーヴを保つ練習を紹介します。",
+    "topics": [
+      "shuffle",
+      "improvisation"
+    ],
+    "chapters": [
+      {
+        "time": "00:00",
+        "seconds": 0,
+        "label": "オープニング・ゲスト紹介"
+      },
+      {
+        "time": "01:08",
+        "seconds": 68,
+        "label": "BE-CRAZY 6年の歩み"
+      },
+      {
+        "time": "04:26",
+        "seconds": 266,
+        "label": "若手からの刺激と劇場公演への挑戦"
+      },
+      {
+        "time": "08:24",
+        "seconds": 504,
+        "label": "身体の変化と、動けるうちに挑む理由"
+      },
+      {
+        "time": "09:30",
+        "seconds": 570,
+        "label": "あやこのインプロ講座 プチ｜グルーヴをつなぐ練習"
+      },
+      {
+        "time": "16:12",
+        "seconds": 972,
+        "label": "力を抜いて踊る｜サラ・ペトロニオとルース"
+      },
+      {
+        "time": "20:49",
+        "seconds": 1249,
+        "label": "バンドでの音楽活動"
+      },
+      {
+        "time": "22:28",
+        "seconds": 1348,
+        "label": "恩師・加藤邦保先生と初舞台の記憶"
+      },
+      {
+        "time": "26:00",
+        "seconds": 1560,
+        "label": "同世代のタップ仲間たち"
+      },
+      {
+        "time": "29:31",
+        "seconds": 1771,
+        "label": "俺のシャッフル｜スラッシュメタルからスイングへ"
+      },
+      {
+        "time": "39:35",
+        "seconds": 2375,
+        "label": "LIVE INFORMATION｜西荻窪 ボイラ室「Fuzz Club」"
+      },
+      {
+        "time": "41:13",
+        "seconds": 2473,
+        "label": "エンディング・次回予告"
+      }
+    ],
+    "event_id": null
   }
 ]
