@@ -10,6 +10,7 @@ on:
       - "tools/test_calendar_status_ui.js"
       - "tools/publish_public_classes.sh"
       - "tools/test_calendar_workflow_reliability.py"
+      - "tools/sites_migration_audit.py"
       - "assets/ux-lab/class-finder.js"
       - ".github/workflows/class-calendar-sync.yml"
   schedule:
@@ -74,6 +75,6 @@ jobs:
         run: |
           python tools/test_sync_public_classes.py
           python tools/test_public_class_projection.py
-          python tools/sites_migration_audit.py
+          python tools/sites_migration_audit.py --calendar-publication
       - name: Publish with bounded non-force conflict handling
         run: bash tools/publish_public_classes.sh
