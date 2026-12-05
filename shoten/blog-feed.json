@@ -1,8 +1,19 @@
 {
   "schema_version": 1,
   "source": "https://rhythmspeaker.hatenablog.com/rss",
-  "updated_at": "2026-12-03T02:56:47.275243+00:00",
+  "updated_at": "2026-12-05T12:28:14.642962+00:00",
   "entries": [
+    {
+      "title": "ヘッドホンを選ぶとき、何を比べる？ 重さ・ノイズキャンセリング・再生時間の確認メモ",
+      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/05/070000?utm_source=feed",
+      "summary": "音楽を聴くとき、曲そのものだけでなく、音を届ける道具でも聴こえ方は変わる。ヘッドホンを買う前に、カタログの数字をどう読めばいいのか。比べる点を三つに分けて整理する。 まず、重さ。長時間つけ続ける道具だから、重さは疲れに直結する。SONY WH-CH730N は約207gの軽量設計で、折りたたみ式のため持ち運びもしやすい",
+      "published": "Sat, 05 Dec 2026 07:00:00 +0900",
+      "product_ids": [
+        "RS-P0002",
+        "RS-P0005",
+        "RS-P0012"
+      ]
+    },
     {
       "title": "湿度計は数字だけで選べる？ 見る場所・置く場所・冬の乾燥対策の確認メモ",
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/03/080652?utm_source=feed",
@@ -210,13 +221,6 @@
       "url": "https://rhythmspeaker.hatenablog.com/entry/ai-draft-fact-source-expression-check?utm_source=feed",
       "summary": "木曜連載｜AIと暮らす未来実験室 #02 書けた文章を、確かめてから届ける。AI生成のイメージで、実際の編集画面や作業環境の写真ではありません。 こんにちは、リズムタプ太郎です。 AIに記事の下書きを頼むと、見出しも説明も、すらすらと整います。読みやすい文章が目の前にあると、「あとは公開するだけ」と思いたくなりますよね",
       "published": "Thu, 05 Nov 2026 07:00:00 +0900",
-      "product_ids": []
-    },
-    {
-      "title": "タップシューズは、なぜ音が鳴る？金属の板と床から知る「一音」の仕組み",
-      "url": "https://rhythmspeaker.hatenablog.com/entry/tap-shoes-sound-mechanism?utm_source=feed",
-      "summary": "水曜連載｜世界のタップダンス図鑑 #01 音の入口は、靴底と床の接点。AI生成のイメージで、実在商品の写真や構造の精密図ではありません。 こんにちは、リズムタプ太郎です。 タップダンスを見ていると、足元から軽やかな音が聞こえてきます。靴の中に鈴があるわけでも、床に音源が仕込まれているわけでもありません。では、あの「カッ",
-      "published": "Wed, 04 Nov 2026 07:00:00 +0900",
       "product_ids": []
     }
   ]
