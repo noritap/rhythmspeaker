@@ -40,6 +40,9 @@ jobs:
       - run: python tools/test_calendar_workflow_reliability.py
       - name: Verify OPEN/CLOSE website status and participation action
         run: node tools/test_calendar_status_ui.js
+      - name: Verify calendar publication audit without publishing
+        if: github.event_name == 'pull_request'
+        run: python tools/sites_migration_audit.py --calendar-publication
 
   publish:
     # Never run calendar access on PRs, forks, or without explicit approval.
