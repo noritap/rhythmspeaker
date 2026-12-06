@@ -1,6 +1,21 @@
 /* CI regression for the new static Sites migration. No submission, auth, calendar or DB writes. */
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 (async()=>{const browser=await chromium.launch({headless:true});const page=await browser.newPage();const base='http://127.0.0.1:8002/rhythmspeaker/';const errors=[];page.on('pageerror',e=>errors.push(e.message));const routes=['','trial/','schedule/','pricing/','classes/','instructors/','about/','access/','faq/','ecosystem/','rental/'];
+// Match the public canonical on same-document navigation and browser Back.
+const publicRoot = 'https://noritap.github.io/rhythmspeaker/';
+await page.setViewportSize({width:1440,height:900});
+await page.goto(base+'schedule/');
+const canonical = page.locator('link[rel="canonical"]');
+assert.equal(await canonical.getAttribute('href'),publicRoot+'schedule/');
+await page.waitForFunction(() => document.title === 'レッスン日程｜Rhythm Speaker');
+await page.evaluate(() => { window.canonicalTestDocument = true; });
+await page.getByRole('navigation',{name:'主要メニュー'}).getByRole('link',{name:'料金・通い方',exact:true}).click();
+await page.waitForURL(base+'pricing/');
+assert(await page.evaluate(() => window.canonicalTestDocument));
+assert.equal(await canonical.getAttribute('href'),publicRoot+'pricing/');
+await page.goBack();
+await page.waitForURL(base+'schedule/');
+assert.equal(await canonical.getAttribute('href'),publicRoot+'schedule/');
 // Current rental contract. Select an actual future date without sending a LINE message.
 await page.setViewportSize({width:390,height:850});
 await page.goto(base+'rental/');
