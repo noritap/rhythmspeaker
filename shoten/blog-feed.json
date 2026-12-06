@@ -1,8 +1,29 @@
 {
   "schema_version": 1,
   "source": "https://rhythmspeaker.hatenablog.com/rss",
-  "updated_at": "2026-12-05T12:28:14.642962+00:00",
+  "updated_at": "2026-12-06T12:25:17.125395+00:00",
   "entries": [
+    {
+      "title": "充電器を1つにまとめる？ ノートPCとスマホ、持ち歩く数を減らす確認メモ",
+      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/06/063739?utm_source=feed",
+      "summary": "ノートPC用、スマホ用、タブレット用。充電器は気づくと何台も増えている。机の上も、かばんの中も、充電器でいっぱいになる。まとめるなら、どこから比べればいいのか。比べる点を三つに分けて整理する。 まず、何台同時に充電するか。ノートPCとスマホを同時に充電したいなら、ポートの数が分かれ目になる。Anker Prime Ch",
+      "published": "Mon, 07 Dec 2026 07:00:00 +0900",
+      "product_ids": [
+        "RS-P0016",
+        "RS-P0024"
+      ]
+    },
+    {
+      "title": "比べる前に、条件を一つ決める｜タプ太郎の週刊ベスト発見 12月6日号",
+      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/06/070000?utm_source=feed",
+      "summary": "こんにちは、リズムタプ太郎です。今週の四つの記事には、共通の見方がありました。数字や機能を比べる前に、まず自分の条件を一つ決めることです。11月30日から12月5日までの連載を、一つの見方でたどります。 月曜日｜洗濯ネット 「何を入れるか」を決めてから、目の粗さと大きさを選ぶ。 シャツを守りたいのか、装飾のある服を洗い",
+      "published": "Sun, 06 Dec 2026 07:00:00 +0900",
+      "product_ids": [
+        "RS-P0002",
+        "RS-P0015",
+        "RS-P0044"
+      ]
+    },
     {
       "title": "ヘッドホンを選ぶとき、何を比べる？ 重さ・ノイズキャンセリング・再生時間の確認メモ",
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/05/070000?utm_source=feed",
@@ -207,20 +228,6 @@
       "url": "https://rhythmspeaker.hatenablog.com/entry/tempo-rhythm-listening-experiment?utm_source=feed",
       "summary": "土曜連載｜音楽と文化の発見ノート #02 PR・広告｜この記事にはアフィリエイト広告が含まれています。Amazonのアソシエイトとして、リズムスピーカー商店は適格販売により収入を得ています。 同じ並びを、違う速さで聴いてみる。AI生成のイメージで、掲載商品の写真や実際の実験風景ではありません。 こんにちは、リズムタプ太",
       "published": "Sat, 07 Nov 2026 07:00:00 +0900",
-      "product_ids": []
-    },
-    {
-      "title": "収納用品を買う前に、どこを測る？「置ける」と「使える」を分ける採寸メモ",
-      "url": "https://rhythmspeaker.hatenablog.com/entry/storage-measure-before-buying?utm_source=feed",
-      "summary": "金曜連載｜暮らしの道具検証室 #02 PR・広告｜この記事にはアフィリエイト広告が含まれています。Amazonのアソシエイトとして、リズムスピーカー商店は適格販売により収入を得ています。 収納用品を選ぶ前に、置き場所と使い方を確認。AI生成のイメージで、紹介商品の写真や正確な寸法図ではありません。 こんにちは、リズムタ",
-      "published": "Fri, 06 Nov 2026 07:00:00 +0900",
-      "product_ids": []
-    },
-    {
-      "title": "AIの下書き、そのまま公開して大丈夫？事実・出典・表現を確かめる3つのチェック",
-      "url": "https://rhythmspeaker.hatenablog.com/entry/ai-draft-fact-source-expression-check?utm_source=feed",
-      "summary": "木曜連載｜AIと暮らす未来実験室 #02 書けた文章を、確かめてから届ける。AI生成のイメージで、実際の編集画面や作業環境の写真ではありません。 こんにちは、リズムタプ太郎です。 AIに記事の下書きを頼むと、見出しも説明も、すらすらと整います。読みやすい文章が目の前にあると、「あとは公開するだけ」と思いたくなりますよね",
-      "published": "Thu, 05 Nov 2026 07:00:00 +0900",
       "product_ids": []
     }
   ]
