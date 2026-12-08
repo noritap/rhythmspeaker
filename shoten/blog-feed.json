@@ -1,8 +1,19 @@
 {
   "schema_version": 1,
   "source": "https://rhythmspeaker.hatenablog.com/rss",
-  "updated_at": "2026-12-06T12:25:17.125395+00:00",
+  "updated_at": "2026-12-08T14:48:01.268198+00:00",
   "entries": [
+    {
+      "title": "耳をふさがずに音楽を聴くには？ 周りの音と両立する確認メモ",
+      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/08/070000?utm_source=feed",
+      "summary": "歩きながら音楽を聴くとき、耳の穴をふさいでいると、後ろから来る自転車や、声をかけられたことに気づきにくい。ダンスの練習中も、周りの人の声や足音が聞こえないと、動きを合わせにくい。音楽を楽しみながら、周りの音も聞きたい。そんなときは、まず「耳をふさぐかどうか」で選ぶところから始める。 耳をふさがない型は、オープンイヤー型",
+      "published": "Tue, 08 Dec 2026 07:00:00 +0900",
+      "product_ids": [
+        "RS-P0002",
+        "RS-P0013",
+        "RS-P0046"
+      ]
+    },
     {
       "title": "充電器を1つにまとめる？ ノートPCとスマホ、持ち歩く数を減らす確認メモ",
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/06/063739?utm_source=feed",
@@ -221,13 +232,6 @@
       "url": "https://rhythmspeaker.hatenablog.com/entry/weekly-discoveries-20261108?utm_source=feed",
       "summary": "日曜連載｜タプ太郎の週刊ベスト発見 #02 2026年11月8日号｜対象期間：11月2日〜7日 暮らしの発見を、一週間の見取り図へ。第0号の当ブログ制作・AI生成イラストを再掲しています。 こんにちは、リズムタプ太郎です。日曜日は、気になる記事をもう一度開く時間。今回の六つの話題には、共通する小さな問いがありました。 ",
       "published": "Sun, 08 Nov 2026 07:00:00 +0900",
-      "product_ids": []
-    },
-    {
-      "title": "同じリズムなのに印象が変わる？テンポを変えて「音の間」を聴く小さな実験",
-      "url": "https://rhythmspeaker.hatenablog.com/entry/tempo-rhythm-listening-experiment?utm_source=feed",
-      "summary": "土曜連載｜音楽と文化の発見ノート #02 PR・広告｜この記事にはアフィリエイト広告が含まれています。Amazonのアソシエイトとして、リズムスピーカー商店は適格販売により収入を得ています。 同じ並びを、違う速さで聴いてみる。AI生成のイメージで、掲載商品の写真や実際の実験風景ではありません。 こんにちは、リズムタプ太",
-      "published": "Sat, 07 Nov 2026 07:00:00 +0900",
       "product_ids": []
     }
   ]
