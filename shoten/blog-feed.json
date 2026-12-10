@@ -1,8 +1,28 @@
 {
   "schema_version": 1,
   "source": "https://rhythmspeaker.hatenablog.com/rss",
-  "updated_at": "2026-12-06T12:25:17.125395+00:00",
+  "updated_at": "2026-12-09T17:12:36.022732+00:00",
   "entries": [
+    {
+      "title": "ポータブル電源は何時間もつ？ 停電の備えの確認メモ",
+      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/09/070000?utm_source=feed",
+      "summary": "冬の夜、突然の停電を想像してみる。部屋の明かりが消え、冷蔵庫の音が止まる。スマホの充電も残りわずか。そんなとき、ポータブル電源が1台あれば、明かりと連絡手段をしばらく保てる。ただ、商品ページに並ぶ「1024Wh」「1500W」という数字だけでは、自分の家で何がどれくらい使えるのか、見当がつきにくい。数字の読み方を二つに",
+      "published": "Wed, 09 Dec 2026 07:00:00 +0900",
+      "product_ids": [
+        "RS-P0014"
+      ]
+    },
+    {
+      "title": "耳をふさがずに音楽を聴くには？ 周りの音と両立する確認メモ",
+      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/08/070000?utm_source=feed",
+      "summary": "歩きながら音楽を聴くとき、耳の穴をふさいでいると、後ろから来る自転車や、声をかけられたことに気づきにくい。ダンスの練習中も、周りの人の声や足音が聞こえないと、動きを合わせにくい。音楽を楽しみながら、周りの音も聞きたい。そんなときは、まず「耳をふさぐかどうか」で選ぶところから始める。 耳をふさがない型は、オープンイヤー型",
+      "published": "Tue, 08 Dec 2026 07:00:00 +0900",
+      "product_ids": [
+        "RS-P0002",
+        "RS-P0013",
+        "RS-P0046"
+      ]
+    },
     {
       "title": "充電器を1つにまとめる？ ノートPCとスマホ、持ち歩く数を減らす確認メモ",
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/06/063739?utm_source=feed",
@@ -214,20 +234,6 @@
       "url": "https://rhythmspeaker.hatenablog.com/entry/usb-hub-ports-power-connection-memo?utm_source=feed",
       "summary": "月曜連載｜タプ太郎のガジェット研究所 #02 接続を増やす前に、必要な仕事を整理。USB-C記事の当ブログ制作・AI生成イラストを再掲。実在のハブや製品構造の写真ではありません。 こんにちは、リズムタプ太郎です。マウス、カメラ、外付けSSDをつなぐと、もうパソコンの端子が足りない。そんなとき、USBハブの「何ポート」と",
       "published": "Mon, 09 Nov 2026 07:00:00 +0900",
-      "product_ids": []
-    },
-    {
-      "title": "同じに見えても、条件は違う｜タプ太郎の週刊ベスト発見 11月8日号",
-      "url": "https://rhythmspeaker.hatenablog.com/entry/weekly-discoveries-20261108?utm_source=feed",
-      "summary": "日曜連載｜タプ太郎の週刊ベスト発見 #02 2026年11月8日号｜対象期間：11月2日〜7日 暮らしの発見を、一週間の見取り図へ。第0号の当ブログ制作・AI生成イラストを再掲しています。 こんにちは、リズムタプ太郎です。日曜日は、気になる記事をもう一度開く時間。今回の六つの話題には、共通する小さな問いがありました。 ",
-      "published": "Sun, 08 Nov 2026 07:00:00 +0900",
-      "product_ids": []
-    },
-    {
-      "title": "同じリズムなのに印象が変わる？テンポを変えて「音の間」を聴く小さな実験",
-      "url": "https://rhythmspeaker.hatenablog.com/entry/tempo-rhythm-listening-experiment?utm_source=feed",
-      "summary": "土曜連載｜音楽と文化の発見ノート #02 PR・広告｜この記事にはアフィリエイト広告が含まれています。Amazonのアソシエイトとして、リズムスピーカー商店は適格販売により収入を得ています。 同じ並びを、違う速さで聴いてみる。AI生成のイメージで、掲載商品の写真や実際の実験風景ではありません。 こんにちは、リズムタプ太",
-      "published": "Sat, 07 Nov 2026 07:00:00 +0900",
       "product_ids": []
     }
   ]
