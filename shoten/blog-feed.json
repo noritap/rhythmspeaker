@@ -1,8 +1,19 @@
 {
   "schema_version": 1,
   "source": "https://rhythmspeaker.hatenablog.com/rss",
-  "updated_at": "2026-12-09T17:12:36.022732+00:00",
+  "updated_at": "2026-12-10T18:46:11.855740+00:00",
   "entries": [
+    {
+      "title": "リモコンを探さずに操作するには？ スマートリモコンの確認メモ",
+      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/10/070000?utm_source=feed",
+      "summary": "リビングのテーブルの上に、テレビ・エアコン・照明のリモコンが並んでいる。使いたいときに、目的のリモコンがすぐ見つからない。ソファのすき間に落ちていたり、別の部屋に置き忘れていたりする。リモコンを1台にまとめられたら、探す手間はなくなる。ただ、家電のつながり方は2種類あって、まとめ方はそれで変わる。先に「赤外線で動くか、",
+      "published": "Thu, 10 Dec 2026 07:00:00 +0900",
+      "product_ids": [
+        "RS-P0001",
+        "RS-P0015",
+        "RS-P0044"
+      ]
+    },
     {
       "title": "ポータブル電源は何時間もつ？ 停電の備えの確認メモ",
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/09/070000?utm_source=feed",
@@ -227,13 +238,6 @@
       "url": "https://rhythmspeaker.hatenablog.com/entry/sitting-break-activity-rest-memo?utm_source=feed",
       "summary": "火曜連載｜からだの不思議研究室 #02 机から離れる前に、自分の条件を確認。足裏記事の当ブログ制作・AI生成イラストを再掲。医学的な評価図や、休憩動作の指導写真ではありません。 こんにちは、リズムタプ太郎です。朝に運動したから、今日はずっと机に向かっていても大丈夫。そんなふうに考えたことはありませんか。 今回の入口は、",
       "published": "Tue, 10 Nov 2026 07:00:00 +0900",
-      "product_ids": []
-    },
-    {
-      "title": "USBハブを買う前に、何を数える？ポート不足と電力不足を分ける接続メモ",
-      "url": "https://rhythmspeaker.hatenablog.com/entry/usb-hub-ports-power-connection-memo?utm_source=feed",
-      "summary": "月曜連載｜タプ太郎のガジェット研究所 #02 接続を増やす前に、必要な仕事を整理。USB-C記事の当ブログ制作・AI生成イラストを再掲。実在のハブや製品構造の写真ではありません。 こんにちは、リズムタプ太郎です。マウス、カメラ、外付けSSDをつなぐと、もうパソコンの端子が足りない。そんなとき、USBハブの「何ポート」と",
-      "published": "Mon, 09 Nov 2026 07:00:00 +0900",
       "product_ids": []
     }
   ]
