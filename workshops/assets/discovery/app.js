@@ -23,6 +23,7 @@ function render(){
  const [y,m]=state.month.split('-').map(Number);$('#monthTitle').textContent=`${y}年 ${m}月`;
  const today=todayJst();
  const matching=allMatching();
+ $('#nearest').hidden = matching.length === 0;
  const firstEvent=matching.find(event=>event.date.startsWith(state.month))?.date;
  const tabDate=state.date||(today.startsWith(state.month)?today:firstEvent)||state.month+'-01';
  $('#calendar').innerHTML=calendar(state.month,matching,state.date,today,tabDate);
