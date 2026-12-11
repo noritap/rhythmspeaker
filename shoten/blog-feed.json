@@ -1,8 +1,19 @@
 {
   "schema_version": 1,
   "source": "https://rhythmspeaker.hatenablog.com/rss",
-  "updated_at": "2026-12-10T18:46:11.855740+00:00",
+  "updated_at": "2026-12-11T19:59:07.048338+00:00",
   "entries": [
+    {
+      "title": "ティッシュ、箱とソフトパックで何が違う？ 置き場所で選ぶ確認メモ",
+      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/11/070000?utm_source=feed",
+      "summary": "洗面所の棚、車のドアポケット、バッグの中。ティッシュを置きたい場所は、箱のティッシュが入らない狭い場所ばかりだ。箱のティッシュは置いた場所で安定するが、箱の分だけ場所を取る。紙箱をなくしたソフトパックなら、置ける場所が広がる。ただ、形が違うだけでは選べない。1パックの組数と、まとめて買う入数も一緒に見ると、選び方が決ま",
+      "published": "Fri, 11 Dec 2026 07:00:00 +0900",
+      "product_ids": [
+        "RS-P0050",
+        "RS-P0051",
+        "RS-P0052"
+      ]
+    },
     {
       "title": "リモコンを探さずに操作するには？ スマートリモコンの確認メモ",
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/10/070000?utm_source=feed",
@@ -231,13 +242,6 @@
       "url": "https://rhythmspeaker.hatenablog.com/entry/tap-dance-history-people-stages-sources?utm_source=feed",
       "summary": "水曜連載｜世界のタップダンス図鑑 #02 一足の靴から、時代の向こうへ。前回の当ブログ制作・AI生成イメージを再掲。歴史的な靴の写真や、特定年代の復元図ではありません。 こんにちは、リズムタプ太郎です。タップダンスは、いつ、誰が始めたのでしょう。歴史を調べると、「起源」「最初のダンサー」「映画で広まった時代」など、違う",
       "published": "Wed, 11 Nov 2026 07:00:00 +0900",
-      "product_ids": []
-    },
-    {
-      "title": "座りっぱなし、運動した日なら大丈夫？活動量と休憩を分ける小さなメモ",
-      "url": "https://rhythmspeaker.hatenablog.com/entry/sitting-break-activity-rest-memo?utm_source=feed",
-      "summary": "火曜連載｜からだの不思議研究室 #02 机から離れる前に、自分の条件を確認。足裏記事の当ブログ制作・AI生成イラストを再掲。医学的な評価図や、休憩動作の指導写真ではありません。 こんにちは、リズムタプ太郎です。朝に運動したから、今日はずっと机に向かっていても大丈夫。そんなふうに考えたことはありませんか。 今回の入口は、",
-      "published": "Tue, 10 Nov 2026 07:00:00 +0900",
       "product_ids": []
     }
   ]
