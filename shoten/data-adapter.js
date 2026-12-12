@@ -52,8 +52,13 @@
       if (products.length && products.length < snapshot.products.length) loadState = 'PARTIAL';
       if (snapshot.products.length && !products.length) throw Error('No valid Shoten catalog rows');
       if (new Set(products.map(p => p.id)).size !== products.length) throw Error('Duplicate Shoten product');
+      const todayInTokyo = new Intl.DateTimeFormat('sv-SE', {
+        timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date());
       features = (Array.isArray(snapshot.features) ? snapshot.features : []).flatMap(f => {
         if (!f || typeof f.feature_id !== 'string' || typeof f.title !== 'string' || !Array.isArray(f.product_ids)) return [];
+        if ((f.start_date && f.start_date > todayInTokyo) ||
+            (f.end_date && f.end_date < todayInTokyo)) return [];
         const ids = f.product_ids.filter(id => products.some(p => p.id === id));
         if (!ids.length) return [];
         return [{ feature_id: f.feature_id, title: f.title,
