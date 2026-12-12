@@ -1,8 +1,18 @@
 {
   "schema_version": 1,
   "source": "https://rhythmspeaker.hatenablog.com/rss",
-  "updated_at": "2026-12-11T19:59:07.048338+00:00",
+  "updated_at": "2026-12-12T18:47:17.053302+00:00",
   "entries": [
+    {
+      "title": "骨伝導イヤホンは、どう聞こえる？ 耳をふさがない方式の確認メモ",
+      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/12/070000?utm_source=feed",
+      "summary": "走りながら、歩きながら音楽を聴きたい。でもイヤホンで耳をふさぐと、車の音や人の声が聞こえなくて不安になる。耳をふさがないイヤホンには、実は音の届け方が2種類ある。「骨伝導」と「オープンイヤー型」だ。先にこの分け方を知ると、選ぶ道具が決まる。 まず、骨伝導は耳の穴を使わない方式だ。耳の前に当てた振動子が骨を震わせ、その振",
+      "published": "Sat, 12 Dec 2026 07:00:00 +0900",
+      "product_ids": [
+        "RS-P0013",
+        "RS-P0046"
+      ]
+    },
     {
       "title": "ティッシュ、箱とソフトパックで何が違う？ 置き場所で選ぶ確認メモ",
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/11/070000?utm_source=feed",
@@ -236,13 +246,6 @@
       "product_ids": [
         "RS-P0001"
       ]
-    },
-    {
-      "title": "タップダンスは、いつ生まれた？一つの年号で決めない歴史の入口",
-      "url": "https://rhythmspeaker.hatenablog.com/entry/tap-dance-history-people-stages-sources?utm_source=feed",
-      "summary": "水曜連載｜世界のタップダンス図鑑 #02 一足の靴から、時代の向こうへ。前回の当ブログ制作・AI生成イメージを再掲。歴史的な靴の写真や、特定年代の復元図ではありません。 こんにちは、リズムタプ太郎です。タップダンスは、いつ、誰が始めたのでしょう。歴史を調べると、「起源」「最初のダンサー」「映画で広まった時代」など、違う",
-      "published": "Wed, 11 Nov 2026 07:00:00 +0900",
-      "product_ids": []
     }
   ]
 }
