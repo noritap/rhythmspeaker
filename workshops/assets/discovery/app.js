@@ -1,5 +1,5 @@
 import {todayJst,formatDate,discover,shiftMonth} from './domain.js';
-import {esc,card,calendar,emptyResults} from './components.js?v=20261128-1';
+import {esc,card,calendar,emptyResults} from './components.js?v=20261203-1';
 const $=s=>document.querySelector(s);
 const datasets={public:[]};
 const thisMonth=()=>todayJst().slice(0,7);
@@ -23,6 +23,7 @@ function render(){
  const [y,m]=state.month.split('-').map(Number);$('#monthTitle').textContent=`${y}年 ${m}月`;
  const today=todayJst();
  const matching=allMatching();
+ $('#nearest').hidden = matching.length === 0;
  const firstEvent=matching.find(event=>event.date.startsWith(state.month))?.date;
  const tabDate=state.date||(today.startsWith(state.month)?today:firstEvent)||state.month+'-01';
  $('#calendar').innerHTML=calendar(state.month,matching,state.date,today,tabDate);
@@ -103,6 +104,8 @@ $('#cards').onclick=e=>{
 };
 // Native modal handles focus containment; image failures preserve all text content.
 $('#cards').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.parentElement.innerHTML='<div class="flyer-fallback"><span class="fallback-mark">RS</span><strong>フライヤーを表示できません</strong><small>詳細はテキストをご確認ください。</small></div>'},true);
+const controls = document.querySelectorAll('#explore button,#search');
+controls.forEach(control => { control.disabled = true });
 try {
  const store=await RSStore.get();
  if(store.mode!=='live')throw new Error('Live store required');
@@ -111,6 +114,7 @@ try {
  updateCandidates();
  $('#search').value=state.query;
  if(!saved)nearestMonth();
+ controls.forEach(control => { control.disabled = false });
  render();$('#loadStatus').textContent='予約状況は各イベントの詳細ページでご確認ください。';
 } catch(error) {
  $('#loadStatus').setAttribute('role','alert');$('#loadStatus').textContent='開催情報を取得できませんでした。再読み込みしてください。';
