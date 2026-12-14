@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><base target="_top">
+<style>
+:root{color-scheme:light;--ink:#17263a;--sub:#526176;--nav:#0f2947;--blue:#11688a;--bg:#f2f5f8;--line:#d9e2e9;--ok:#176454;--warn:#8b4b06;--bad:#a72a33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.6 system-ui,sans-serif;color:var(--ink)}main{max-width:1160px;margin:auto;padding:20px}header{background:var(--nav);color:#fff;padding:24px;border-radius:16px}h1{font-size:clamp(22px,4vw,34px);line-height:1.25;margin:6px 0 12px}header p{margin:0;color:#e0eaf3}.pill{font-size:.85rem;font-weight:700;color:#b8e3f4}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0}button{background:var(--blue);border:0;color:white;border-radius:9px;padding:12px 18px;font:700 16px system-ui;cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible{outline:3px solid #f0b65f;outline-offset:3px}.meta{color:var(--sub);font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.box{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.metric{font-size:1.9rem;font-weight:800;line-height:1.4;color:var(--nav)}.good{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}h2{font-size:1.2rem;margin:20px 0 10px}h3{font-size:1rem;margin:0 0 6px}.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;background:#e7edf3;color:var(--nav);white-space:nowrap}th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}td:nth-child(-n+3){white-space:nowrap}.message{margin:14px 0;padding:12px;background:#fff5e5;border-left:4px solid #cf8723;white-space:pre-line}.empty{padding:9px;color:var(--sub)}footer{margin:16px 0 0;color:var(--sub);font-size:.85rem}
+@media(max-width:650px){main{padding:12px}header{padding:16px}.grid{grid-template-columns:1fr}.metric{font-size:1.6rem}.table{overflow:visible}table,tbody,tr,td{display:block}thead{position:absolute;width:1px;height:1px;clip:rect(0 0 0 0);overflow:hidden}tr{border-bottom:1px solid var(--line);padding:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:4px}td{border:0;padding:2px 5px;white-space:normal!important;overflow-wrap:anywhere}td:before{content:attr(data-label);display:block;font-size:.8rem;color:var(--sub)}}
+</style></head>
+<body><main>
+<header><div class="pill">RHYTHM SPEAKER / OWNER-ONLY SHADOW TEST</div><h1>レッスン日程・直読比較</h1><p>Googleカレンダーの直読結果と現行公式HPの公開データを並べます。予約・決済にはつながっていません。</p></header>
+<div class="bar"><button id="refresh" type="button">今すぐ取得・照合</button><span id="check" class="meta" aria-live="polite">取得前</span></div>
+<div class="grid"><section class="box"><h3>Google Calendar 直読</h3><div class="metric" id="direct">—</div><div class="meta" id="directTime">—</div></section><section class="box"><h3>現行公開データ</h3><div class="metric" id="legacy">—</div><div class="meta" id="legacyTime">—</div></section><section class="box"><h3>差分のある開始枠</h3><div class="metric" id="diff">—</div><div class="meta" id="diffTime">—</div></section></div>
+<div id="notice" class="message" role="status">最初の取得を待っています。ここでは予約受付を行いません。</div>
+<h2>差分の詳細</h2><div class="box table" id="diffRows">—</div>
+<h2>直読した日程（本人確認用）</h2><div class="box table" id="directRows">—</div>
+<footer>対象：レッスン296のみ・日本時間・今日から7日間。画面が開いている間は5分ごとに再取得。公開時刻からの経過は同期遅延の実測ではありません。実変更の観測とID・revision整合の検証後にのみ公開経路を切り替えること。</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let busy=false,lastSignature=null,lastWindow=null,lastObservation=null;
+const format=t=>new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(t));
+function clearTable(el,msg){el.replaceChildren();const p=document.createElement('p');p.className='empty';p.textContent=msg;el.append(p);}
+const columns=['日付','開始','終了','レッスン','担当','受付状態'];
+function renderTable(el,rows,diff){
+  if(!rows.length){clearTable(el,diff?'差分なし':'開催レッスン0件（取得正常）');return;}
+  const table=document.createElement('table'),head=table.createTHead().insertRow();
+  const labels=diff?columns.concat(['直読 件数','公開 件数']):columns;
+  for(const label of labels){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);}
+  const body=table.createTBody();
+  for(const item of rows){
+    const r=diff?item.lesson:item, tr=body.insertRow();
+    const vals=[r.date,r.start,r.end,r.className,r.instructorName,r.publicStatus];
+    if(diff)vals.push(item.direct,item.legacy);
+    vals.forEach((v,i)=>{const td=tr.insertCell(); td.dataset.label=labels[i]; td.textContent=String(v);});
+  }
+  el.replaceChildren(table);
+}
+function pending() {
+  $('refresh').disabled=true;$('check').textContent='取得中…';
+  for(const id of ['direct','legacy','diff']){$(id).textContent='—';$(id).className='metric'}
+  for(const id of ['directTime','legacyTime','diffTime'])$(id).textContent='—';
+  clearTable($('directRows'),'取得中');clearTable($('diffRows'),'取得中');
+  $('notice').textContent='直読・公開データ取得中。';
+}
+function finish(){busy=false;$('refresh').disabled=false;}
+function error(){
+  finish();$('check').textContent='取得失敗';$('notice').textContent='再取得してください。取得不能を開催0件として扱いません。';
+  clearTable($('directRows'),'未取得');clearTable($('diffRows'),'比較不能');
+}
+function show(x){
+  finish();
+  $('check').textContent='確認 '+format(x.checkedAt)+' JST / '+x.elapsedMs+' ms';
+  const d=x.direct,l=x.legacy,c=x.comparison;
+  $('direct').textContent=d.ok?d.rows.length+'件':'未取得';
+  $('direct').className='metric '+(d.ok?'good':'bad');
+  $('directTime').textContent=d.ok?'取得 '+format(d.observedAt)+' JST / 対象 '+x.window.start+'〜（7日間）':d.error;
+  $('legacy').textContent=l.ok?l.rows.length+'件':'未取得';
+  $('legacy').className='metric '+(l.ok&&l.age<=15?'good':l.ok?'warn':'bad');
+  $('legacyTime').textContent=l.ok?'最終同期 '+format(l.stamp)+' JST / '+l.age+'分前':l.error;
+  $('diff').textContent=c?c.differentSlots+'枠':'未比較';
+  $('diff').className='metric '+(c?(c.differentSlots===0?'good':'warn'):'bad');
+  $('diffTime').textContent=c?'日付・時刻・クラス・担当・状態':'双方の正常取得が必要';
+  let msg=c?(c.differentSlots?'差分があります。現在の本番は変更していません。':'対象日程の比較は一致。'):'取得不能・未承認のレッスン・形式エラーは0件扱いしません。';
+  if(l.ok&&l.age>15)msg+=' 公開JSONは15分超前の同期です（反映遅延の実測ではありません）。';
+  if(d.ok){
+    const signature=JSON.stringify(d.rows);
+    if(lastWindow===x.window.start&&lastSignature!==null&&lastSignature!==signature){
+      lastObservation='直読の日程変化を '+format(d.observedAt)+' JST に観測。';
+    }
+    lastSignature=signature;lastWindow=x.window.start;renderTable($('directRows'),d.rows,false);
+  }else clearTable($('directRows'),'未取得（古い日程は表示しません）');
+  if(lastObservation)msg+=' '+lastObservation;
+  $('notice').textContent=msg;
+  if(c)renderTable($('diffRows'),c.rows,true);else clearTable($('diffRows'),'比較不能');
+}
+function refresh(){if(busy)return;busy=true;pending();google.script.run.withSuccessHandler(show).withFailureHandler(error).readComparison();}
+$('refresh').addEventListener('click',refresh);
+refresh();setInterval(()=>{if(document.visibilityState==='visible')refresh()},300000);
+</script></body></html>
