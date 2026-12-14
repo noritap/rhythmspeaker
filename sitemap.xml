@@ -22,6 +22,12 @@
     <loc>https://noritap.github.io/rhythmspeaker/broadcast/episodes/ayako-004/</loc>
   </url>
   <url>
+    <loc>https://noritap.github.io/rhythmspeaker/broadcast/episodes/ayako-005/</loc>
+  </url>
+  <url>
+    <loc>https://noritap.github.io/rhythmspeaker/broadcast/episodes/ayako-006/</loc>
+  </url>
+  <url>
     <loc>https://noritap.github.io/rhythmspeaker/broadcast/</loc>
   </url>
   <url>
@@ -47,6 +53,9 @@
   </url>
   <url>
     <loc>https://noritap.github.io/rhythmspeaker/classes/tap/</loc>
+  </url>
+  <url>
+    <loc>https://noritap.github.io/rhythmspeaker/dispatch/</loc>
   </url>
   <url>
     <loc>https://noritap.github.io/rhythmspeaker/ecosystem/</loc>

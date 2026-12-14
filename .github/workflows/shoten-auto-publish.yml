@@ -148,7 +148,7 @@ jobs:
         if: steps.mode.outputs.active == 'true'
         run: cat result.json
 
-      # --- 台帳コミット（競合したら fail-closed） -------------------------
+              # --- 台帳コミット（競合したら fail-closed） -------------------------
       - name: Commit and push ledger updates
         if: steps.gate.outputs.ledger_changed == 'true' && steps.mode.outputs.dry_run == 'false'
         working-directory: commerce
@@ -194,25 +194,7 @@ jobs:
         working-directory: site
         run: bash tools/publish_shoten_catalog.sh
 
-      # --- 失敗時の通知 ------------------------------------------------------
-      # 有効化されている場合に限り、止まった理由を Issue に残す
-      # （同日重複は作らない）。成功時はサマリのみで Issue は作らない。
-      - name: Open an issue on failure
-        if: failure() && vars.RS_SHOTEN_AUTO_PUBLISH_ENABLED == 'true'
-        working-directory: site
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TODAY=$(TZ=Asia/Tokyo date +%F)
-          TITLE="商店 自動公開の異常 ($TODAY)"
-          EXISTING=$(gh issue list --label shoten-auto-publish --state open \
-            --search "$TODAY in:title" --json number --jq '.[0].number // empty')
-          BODY=$(printf '自動公開ワークフローが異常で停止しました。\n\n- 実行: %s\n- 結果ファイル: result.json があれば実行サマリを参照\n\n台帳・カタログの反映状況は実行ログで確認してください。' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
-          if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body "$BODY"
-          else
-            gh issue create --title "$TITLE" --label shoten-auto-publish --body "$BODY"
-          fi
+      
 
       - name: Write run summary
         if: always()
@@ -230,4 +212,38 @@ jobs:
           for p in r.get('blocked', []):
               print(f"- blocked: {p}")
           EOF
+          
+          fi
+
+          
+  # --- 失敗時の通知 ------------------------------------------------------
+  # publish ジョブ内のステップで通知すると、チェックアウト失敗時などに
+  # 通知自体が動かない（run #8 では gh がリポジトリを解決できず失敗）。
+  # そのため publish とは別のジョブで通知し、gh には --repo を明示する。
+  notify-on-failure:
+    name: Notify on failure
+    needs: publish
+    if: always() && needs.publish.result == 'failure'
+    permissions:
+      issues: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open an issue on failure
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ needs.publish.outputs.mode }}
+          DRY_RUN: ${{ needs.publish.outputs.dry_run }}
+        run: |
+          TODAY=$(TZ=Asia/Tokyo date +%F)
+          TITLE="商店 自動公開の異常 ($TODAY)"
+          FAILED_STEPS=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs?per_page=100" --jq '[.jobs[] | select(.conclusion == "failure") | .steps[]? | select(.conclusion == "failure") | .name] | unique | join(", ")' 2>/dev/null || true)
+          if [ -z "$FAILED_STEPS" ]; then
+            FAILED_STEPS="取得できませんでした（Actions のログを確認してください）"
+          fi
+          BODY=$(printf '自動公開ワークフローが異常で停止しました。\n\n- 実行: %s\n- 実行モード: %s（dry_run: %s）\n- 失敗したステップ: %s\n- コミット: %s\n\n詳細は Actions のログを確認してください。' "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" "${MODE:-不明}" "${DRY_RUN:-不明}" "$FAILED_STEPS" "${{ github.sha }}")
+          EXISTING=$(gh issue list --repo "${{ github.repository }}" --label shoten-auto-publish --state open --search "$TODAY in:title" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$EXISTING" ]; then
+            gh issue comment --repo "${{ github.repository }}" "$EXISTING" --body "$BODY"
+          else
+            gh issue create --repo "${{ github.repository }}" --title "$TITLE" --label shoten-auto-publish --body "$BODY"
           fi
