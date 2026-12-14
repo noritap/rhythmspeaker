@@ -148,3 +148,5 @@ body .ws-reco .ws-reco-head{margin-bottom:16px}
 
 /* Concise open-time option: one-line purpose, no implied availability guarantee. */
 .cf-shell .cf-offer-copy p{margin:5px 0 0;color:#63594e;font-size:13px;line-height:1.65;max-width:32em}
+
+#cf-content + .cf-offer { margin-top: 22px; }
