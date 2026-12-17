@@ -10,7 +10,8 @@
       "ayako-002",
       "ayako-003",
       "ayako-004",
-      "ayako-005"
+      "ayako-005",
+      "ayako-006"
     ],
     "official_url": "https://ayatap.amebaownd.com/",
     "instagram_url": "https://www.instagram.com/ayako_ukawa",
@@ -34,7 +35,8 @@
       "ayako-002",
       "ayako-003",
       "ayako-004",
-      "ayako-005"
+      "ayako-005",
+      "ayako-006"
     ],
     "official_url": "https://noritap.github.io/furusho-official/",
     "portrait_url": "../tap-dance-instructor-furusho-noritaka.jpg",
@@ -119,5 +121,14 @@
     "portrait_source_url": "https://www.youtube.com/watch?v=Rm8IyGJaC0Y&t=430s",
     "portrait_usage_status": "VERIFIED",
     "portrait_permission_basis": "2026-12-03に番組運営者が本人の利用許可を取得済みと確認。RSBN公開収録映像から本人の構図をトリミング。"
+  },
+  {
+    "id": "masaki-murata",
+    "name": "村田正樹（ムラタップ）",
+    "role": "Tap Dancer / Guest",
+    "episode_ids": [
+      "ayako-006"
+    ],
+    "portrait_fallback_url": "https://i.ytimg.com/vi/TB1VANpRoDQ/maxresdefault.jpg"
   }
 ]

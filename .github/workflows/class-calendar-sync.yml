@@ -10,6 +10,7 @@ on:
       - "tools/test_calendar_status_ui.js"
       - "tools/publish_public_classes.sh"
       - "tools/test_calendar_workflow_reliability.py"
+      - "tools/sites_migration_audit.py"
       - "assets/ux-lab/class-finder.js"
       - ".github/workflows/class-calendar-sync.yml"
   schedule:
@@ -39,6 +40,9 @@ jobs:
       - run: python tools/test_calendar_workflow_reliability.py
       - name: Verify OPEN/CLOSE website status and participation action
         run: node tools/test_calendar_status_ui.js
+      - name: Verify calendar publication audit without publishing
+        if: github.event_name == 'pull_request'
+        run: python tools/sites_migration_audit.py --calendar-publication
 
   publish:
     # Never run calendar access on PRs, forks, or without explicit approval.
@@ -74,6 +78,6 @@ jobs:
         run: |
           python tools/test_sync_public_classes.py
           python tools/test_public_class_projection.py
-          python tools/sites_migration_audit.py
+          python tools/sites_migration_audit.py --calendar-publication
       - name: Publish with bounded non-force conflict handling
         run: bash tools/publish_public_classes.sh

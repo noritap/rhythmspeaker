@@ -1,6 +1,22 @@
 /* CI regression for the new static Sites migration. No submission, auth, calendar or DB writes. */
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
 (async()=>{const browser=await chromium.launch({headless:true});const page=await browser.newPage();const base='http://127.0.0.1:8002/rhythmspeaker/';const errors=[];page.on('pageerror',e=>errors.push(e.message));const routes=['','trial/','schedule/','pricing/','classes/','instructors/','about/','access/','faq/','ecosystem/','rental/'];
+// Match the public canonical on same-document navigation and browser Back.
+const publicRoot = 'https://noritap.github.io/rhythmspeaker/';
+await page.setViewportSize({width:1440,height:900});
+await page.goto(base+'schedule/');
+const canonical = page.locator('link[rel="canonical"]');
+assert.equal(await canonical.getAttribute('href'),publicRoot+'schedule/');
+await page.waitForFunction(() => document.title === 'レッスン日程｜Rhythm Speaker');
+await page.evaluate(() => { window.canonicalTestDocument = true; });
+await page.getByRole('navigation',{name:'主要メニュー'}).getByRole('link',{name:'料金・通い方',exact:true}).click();
+await page.waitForURL(base+'pricing/');
+assert(await page.evaluate(() => window.canonicalTestDocument));
+assert.equal(await canonical.getAttribute('href'),publicRoot+'pricing/');
+await page.goBack();
+await page.waitForURL(base+'schedule/');
+assert.equal(await canonical.getAttribute('href'),publicRoot+'schedule/');
+console.log('Canonical URLs: direct entry, same-document navigation and Back passed');
 // Current rental contract. Select an actual future date without sending a LINE message.
 await page.setViewportSize({width:390,height:850});
 await page.goto(base+'rental/');
@@ -37,7 +53,7 @@ for(const width of [320,375,390,430,768,1024,1440]){
   assert.equal(await menu.locator('.rs-menu-link--music').count(),1);
   assert.equal(await menu.locator('a[href="https://tapdance-rhythmspeaker.hatenablog.com/"]').count(),1);
   assert.equal(await menu.locator('a[href="https://rhythmspeaker.hatenablog.com/"]').count(),1);
-  assert.equal(await menu.locator('.rs-menu-action').count(),6);
+  assert.equal(await menu.locator('.rs-menu-action').count(),7);
   assert.equal(await menu.locator('.rs-menu-link--ecosystem[aria-current="page"]').count(),1);
   assert.equal(await menu.locator('.rs-menu-group--blogs a').count(),2);
   assert.equal(await menu.locator('a[href$="schedule/"]').count(),1);
@@ -46,13 +62,14 @@ for(const width of [320,375,390,430,768,1024,1440]){
   assert.equal(await menu.locator('a[href="https://rhythmspeaker.stores.jp/?all_items=true"]').count(),1);
   assert.equal(await menu.locator('a[href="https://tips-app-seven.vercel.app/"]').count(),1);
   assert.equal(await menu.locator('.rs-menu-action--goods').count(),1);
+  assert.equal(await menu.locator('.rs-menu-action--mail[href^="mailto:"]').count(),1);
   assert.equal(await menu.locator('.rs-menu-link--rss').count(),1);
   assert.equal(await menu.locator('.rs-menu-group--quick').evaluate(el=>el.getBoundingClientRect().top)
       <await menu.locator('.rs-menu-group--lessons').evaluate(el=>el.getBoundingClientRect().top),true);
   assert(await menu.evaluate(el=>el.getBoundingClientRect().height<=window.innerHeight-50),'menu fits within viewport');
   assert(await page.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth),width+' header menu horizontal overflow');
   const topCards = menu.locator('.rs-menu-group--quick a, .rs-menu-group--services a');
-  assert.equal(await topCards.count(), 6);
+  assert.equal(await topCards.count(), 7);
   const panel = await menu.boundingBox();
   for (const card of await topCards.all()) {
     const box = await card.boundingBox();
@@ -93,7 +110,7 @@ for (const route of ['', 'schedule/', 'trial/', 'rental/', 'access/']) {
     const toggle = page.locator('#menu-button');
     const menu = page.locator('#menu');
     await toggle.click();
-    assert.equal(await menu.locator('.rs-menu-action').count(),6);
+    assert.equal(await menu.locator('.rs-menu-action').count(),7);
     assert.equal(await menu.locator('.rs-menu-group--blogs a').count(),2);
     assert(await menu.evaluate(el=>el.scrollWidth<=el.clientWidth && el.getBoundingClientRect().bottom<=innerHeight));
     await page.keyboard.press('Escape');

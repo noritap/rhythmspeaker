@@ -46,7 +46,7 @@ class WorkflowContract(unittest.TestCase):
             self.assertIn("secrets." + secret, source)
         self.assertIn("bash tools/publish_public_classes.sh", source)
         self.assertIn("python tools/test_calendar_workflow_reliability.py", source)
-        self.assertIn("python tools/sites_migration_audit.py", source)
+        self.assertIn("python tools/sites_migration_audit.py --calendar-publication", source)
         self.assertNotIn("git push --force", source)
 
     def test_publish_restricts_generated_file(self):

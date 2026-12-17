@@ -462,5 +462,77 @@
       }
     ],
     "event_id": null
+  },
+  {
+    "id": "ayako-006",
+    "program": "ayako-no-heya",
+    "episode_number": 6,
+    "title": "村田正樹（ムラタップ）× 宇川彩子｜フランスへの挑戦とシャッフルの脱力",
+    "guest_ids": [
+      "masaki-murata"
+    ],
+    "published": "2026-12-05",
+    "duration": "27:53",
+    "youtube_id": "TB1VANpRoDQ",
+    "youtube_url": "https://youtu.be/TB1VANpRoDQ",
+    "thumbnail_url": "https://i.ytimg.com/vi/TB1VANpRoDQ/maxresdefault.jpg",
+    "summary": "タップダンサーの村田正樹（ムラタップ）さんを迎え、おかっぱ頭の誕生秘話や舞台作品づくり、フランス・アヴィニョン演劇祭への挑戦を聞きます。即興講座では2音から始める「チックタック戦法」を実践し、「俺のシャッフル」では音づくりと足首の脱力を掘り下げます。",
+    "topics": [
+      "shuffle",
+      "improvisation"
+    ],
+    "chapters": [
+      {
+        "time": "00:00",
+        "seconds": 0,
+        "label": "オープニング・ゲスト紹介"
+      },
+      {
+        "time": "01:04",
+        "seconds": 64,
+        "label": "おかっぱ頭の誕生秘話"
+      },
+      {
+        "time": "01:41",
+        "seconds": 101,
+        "label": "宇川彩子との出会いと仙台時代の思い出"
+      },
+      {
+        "time": "04:15",
+        "seconds": 255,
+        "label": "タップへのこだわりと作品づくり"
+      },
+      {
+        "time": "07:03",
+        "seconds": 423,
+        "label": "舞台と子ども向けイベントでの表現"
+      },
+      {
+        "time": "08:14",
+        "seconds": 494,
+        "label": "あやこのインプロ講座 プチ｜チックタック戦法"
+      },
+      {
+        "time": "12:26",
+        "seconds": 746,
+        "label": "フランス・アヴィニョン演劇祭への挑戦"
+      },
+      {
+        "time": "16:36",
+        "seconds": 996,
+        "label": "200日筋トレチャレンジとタップダンサーの素顔"
+      },
+      {
+        "time": "18:46",
+        "seconds": 1126,
+        "label": "俺のシャッフル｜音づくり・脱力・ニュートラル"
+      },
+      {
+        "time": "25:04",
+        "seconds": 1504,
+        "label": "エンディング・公演情報"
+      }
+    ],
+    "event_id": null
   }
 ]
