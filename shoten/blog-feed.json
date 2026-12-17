@@ -1,8 +1,17 @@
 {
   "schema_version": 1,
   "source": "https://rhythmspeaker.hatenablog.com/rss",
-  "updated_at": "2026-12-15T23:40:40.364158+00:00",
+  "updated_at": "2026-12-17T10:20:46.572095+00:00",
   "entries": [
+    {
+      "title": "照明と送風を1台にまとめる？ 天井の取り付け方式の確認メモ",
+      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/17/070000?utm_source=feed",
+      "summary": "こんにちは、リズムタプ太郎です。小さな部屋では、扇風機を床に置くだけで歩く場所が狭くなります。天井の照明と送風を1台にまとめられたら、床は空いたままにできます。ただし、この手の器具で最初に確かめるのは機能ではなく、今の天井に付くかどうかです。 照明とファンを、天井の1か所にまとめる シーリングファンライトは、天井照明の",
+      "published": "Thu, 17 Dec 2026 07:00:00 +0900",
+      "product_ids": [
+        "RS-P0041"
+      ]
+    },
     {
       "title": "後付けスマートロック、今のドアに付く？ サムターンの確認メモ",
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/16/070000?utm_source=feed",
@@ -249,13 +258,6 @@
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/11/16/070000?utm_source=feed",
       "summary": "月曜連載｜タプ太郎のガジェット研究所 Macの検索・アプリ切替・取り消しの三つのキー操作。AI生成の説明用イメージです。実物の写真や検証・指導の記録ではありません。 手が止まった場面から覚える ページ内の言葉を探す → Command＋F 直前のアプリに戻る → Command＋Tab 対応する編集を取り消す → Co",
       "published": "Mon, 16 Nov 2026 07:00:00 +0900",
-      "product_ids": []
-    },
-    {
-      "title": "ひとつに見えるものを、分けてみる｜タプ太郎の週刊ベスト発見 11月15日号",
-      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/11/15/070000?utm_source=feed",
-      "summary": "日曜連載｜タプ太郎の週刊ベスト発見 一つに見えるものを分けてみる週刊発見。AI生成の説明用イメージです。実物の写真や検証・指導の記録ではありません。 今週の発見は「分けて見る」 機器の条件／活動と休憩／歴史の問い 依頼文の材料／紙の行き先／音の位置 こんにちは、リズムタプ太郎です。困っていることを一言で表すと、「USB",
-      "published": "Sun, 15 Nov 2026 07:00:00 +0900",
       "product_ids": []
     }
   ]
