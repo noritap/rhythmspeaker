@@ -1,6 +1,8 @@
 (async () => {
   'use strict';
-  const { products, articles, categories, brand, loadState, features = [] } = await window.SHOTEN_READY;
+  const { products, articles, categories, brand, loadState, features = [], blogReady } = await window.SHOTEN_READY;
+  let blogLoading = true;
+  let routeWaitingForBlog = false;
   const main = document.querySelector('#main');
   const dialog = document.querySelector('#compare-dialog');
   const $ = s => document.querySelector(s);
@@ -268,14 +270,17 @@
     $('#result-count').innerHTML=`<strong>${items.length}</strong> <span>${preview?`件を表示（全${matches.length}件）`:`件の商品 ／ 全${products.length}件`}</span>`;
     $('#product-grid').innerHTML=items.length?items.map((p)=>productCard(p,products.indexOf(p))).join(''):`<div class="empty-state"><span aria-hidden="true">⌕</span>${loadState==='ERROR'?'<h3>商品データを読み込めませんでした。</h3><p>時間をおいて、ページを再読み込みしてください。</p>':products.length?'<h3>ぴったりの条件が見つかりませんでした。</h3><p>キーワードを短くするか、条件を変えてみてください。</p><button class="button dark" data-action="reset-filters">条件をリセット</button>':'<h3>商品掲載の準備中です。</h3><p>道具選びのヒントは、読みものからご覧いただけます。</p><a class="button dark" href="#/articles">読みものを見る</a>'}</div>`;
     $('#show-all-products').hidden=!preview||matches.length<=items.length;
+    drawMatchingArticles();
+    const active=filter.q||filter.category!=='all'||filter.purpose!=='all'||filter.subcategory!=='all'||filter.sort!=='editor';
+    $('#active-filters').innerHTML=active?`<div class="active-filter-label"><span>絞り込み中${filter.q?'：'+esc(filter.q):''}</span><button data-action="reset-filters">すべて解除 ×</button></div>`:'';
+  }
+  function drawMatchingArticles() {
     const related=$('#matching-articles');
-    if(related) {
+    if(related && !blogLoading) {
       const terms=searchTerms(filter.q);
       const matches=terms.length?articles.filter(a=>(filter.category==='all'||a.category===filter.category)&&terms.every(t=>normalize(articleText(a)).includes(t))):[];
       related.innerHTML=terms.length?`<section class="search-reading"><h2>同じキーワードの読みもの <small>${matches.length}件</small></h2>${matches.length?matches.map(a=>`<a href="${a.externalUrl?esc(a.externalUrl):`#/article/${a.id}`}"${a.externalUrl?' target="_blank" rel="noopener noreferrer"':''}><span>${esc(a.type)}</span><b>${esc(a.title.replace('\n',''))}</b><span aria-hidden="true">→</span></a>`).join(''):'<p>一致する記事はありません。別のキーワードでも探せます。</p>'}<a class="text-link" href="#/articles?q=${encodeURIComponent(filter.q)}">読みものを検索する →</a></section>`:'';
     }
-    const active=filter.q||filter.category!=='all'||filter.purpose!=='all'||filter.subcategory!=='all'||filter.sort!=='editor';
-    $('#active-filters').innerHTML=active?`<div class="active-filter-label"><span>絞り込み中${filter.q?'：'+esc(filter.q):''}</span><button data-action="reset-filters">すべて解除 ×</button></div>`:'';
   }
   function syncFilters() {
     const params=new URLSearchParams();
@@ -397,6 +402,11 @@
     if(dialog.open)dialog.close();
     const [path,query='']=(location.hash.slice(1)||'/').split('?');
     const parts=path.split('/').filter(Boolean);const params=new URLSearchParams(query);
+    routeWaitingForBlog = blogLoading && parts[0] !== 'products';
+    if (routeWaitingForBlog) {
+      main.replaceChildren();
+      return;
+    }
     let title='暮らしに、いいリズムを。';setNav(parts[0]==='product'?'products':parts[0]==='article'?'articles':parts[0]);
     if (!parts.length || parts[0]==='products') {
       filter={q:params.get('q')||'',category:categories.some(c=>c.id===params.get('category'))?params.get('category'):'all',subcategory:categories.flatMap(c=>c.children).some(c=>c.id===params.get('subcategory'))?params.get('subcategory'):'all',verified:params.get('verified')==='verified'?'verified':'all',purpose:['time','focus','carry'].includes(params.get('purpose'))?params.get('purpose'):'all',sort:params.get('sort')==='name'?'name':'editor'};
@@ -426,6 +436,11 @@
       case 'article-section':document.getElementById(b.dataset.section)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});break;
       case 'compare-pair':compare=b.dataset.ids.split(',').filter(id=>byId(id)).slice(0,3);try{localStorage.setItem('rs-shop-compare-v1',JSON.stringify(compare));}catch(_){}updateCompare();openCompare(b);break;
     }
+  });
+  blogReady.then(() => {
+    blogLoading = false;
+    if (routeWaitingForBlog) route();
+    else drawMatchingArticles();
   });
   window.addEventListener('hashchange',route);
   route();
