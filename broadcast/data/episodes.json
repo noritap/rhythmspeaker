@@ -534,5 +534,77 @@
       }
     ],
     "event_id": null
+  },
+  {
+    "id": "ayako-007",
+    "program": "ayako-no-heya",
+    "episode_number": 7,
+    "title": "猪股一昌 × 宇川彩子｜初のバースデーライブを前に",
+    "guest_ids": [
+      "kazuma-inomata"
+    ],
+    "published": "2026-12-18",
+    "duration": "27:11",
+    "youtube_id": "0Vmty-f4_EQ",
+    "youtube_url": "https://youtu.be/0Vmty-f4_EQ",
+    "thumbnail_url": "https://i.ytimg.com/vi/0Vmty-f4_EQ/hqdefault.jpg",
+    "summary": "タップダンサーの猪股一昌さんを迎え、仕事を辞めてタップに賭けた決断、17年ぶりの再会、初のバースデーライブに向けた思いを聞きます。即興講座では「踏まない・抜く」を実践し、「俺のシャッフル」では足裏の使い方を掘り下げます。",
+    "topics": [
+      "shuffle",
+      "improvisation"
+    ],
+    "chapters": [
+      {
+        "time": "00:00",
+        "seconds": 0,
+        "label": "オープニング・ゲスト紹介"
+      },
+      {
+        "time": "01:15",
+        "seconds": 75,
+        "label": "初のバースデーライブへの一歩"
+      },
+      {
+        "time": "02:57",
+        "seconds": 177,
+        "label": "17年ぶりの再会と、タップに賭ける決断"
+      },
+      {
+        "time": "06:20",
+        "seconds": 380,
+        "label": "あやこのインプロ講座プチ｜お悩み相談室「踏まない・抜く」"
+      },
+      {
+        "time": "12:29",
+        "seconds": 749,
+        "label": "実践｜Red Garland「If I Were a Bell」で間を共有する"
+      },
+      {
+        "time": "14:12",
+        "seconds": 852,
+        "label": "トーク｜ソロライブ準備と、夢・師匠への思い"
+      },
+      {
+        "time": "19:02",
+        "seconds": 1142,
+        "label": "俺のシャッフル"
+      },
+      {
+        "time": "24:28",
+        "seconds": 1468,
+        "label": "エンディングトーク"
+      },
+      {
+        "time": "25:16",
+        "seconds": 1516,
+        "label": "ライブ案内｜12月18日 西荻窪ボイラー室"
+      },
+      {
+        "time": "25:59",
+        "seconds": 1559,
+        "label": "ご褒美タイム"
+      }
+    ],
+    "event_id": null
   }
 ]
