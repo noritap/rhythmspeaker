@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 REQUIRED_FILES = [
     Path("broadcast/index.html"),
@@ -48,6 +49,9 @@ def audit(root: Path) -> list[str]:
     if len(people_ids) != len(people):
         problems.append("PERSON_ID_MISSING_OR_DUPLICATE")
 
+    people_by_id = {item["id"]: item for item in people if item.get("id")}
+    checked_portraits = set()
+
     episodes_by_id = {item.get("id"): item for item in episodes if item.get("id")}
 
     for program in programs:
@@ -83,6 +87,22 @@ def audit(root: Path) -> list[str]:
         for person_id in episode.get("guest_ids") or []:
             if person_id not in people_ids:
                 problems.append(f"EPISODE_GUEST_UNKNOWN:{episode_id}:{person_id}")
+                continue
+            if program_id != "ayako-no-heya" or person_id in checked_portraits:
+                continue
+
+            checked_portraits.add(person_id)
+            person = people_by_id[person_id]
+            portrait = person.get("portrait_url")
+            if not portrait or person.get("portrait_usage_status") != "VERIFIED" or not person.get("portrait_permission_basis"):
+                problems.append(f"AYAKO_GUEST_PORTRAIT_REQUIRED:{person_id}")
+                continue
+
+            image_url = urlsplit(portrait)
+            if image_url.hostname in {"i.ytimg.com", "i3.ytimg.com", "img.youtube.com"}:
+                problems.append(f"AYAKO_GUEST_PORTRAIT_IS_VIDEO_THUMBNAIL:{person_id}")
+            elif not image_url.scheme and not image_url.netloc and not (root / "broadcast" / image_url.path).is_file():
+                problems.append(f"AYAKO_GUEST_PORTRAIT_FILE_MISSING:{person_id}")
 
     ecosystem = root / "ecosystem/index.html"
     if ecosystem.exists() and "../broadcast/" not in ecosystem.read_text(encoding="utf-8"):

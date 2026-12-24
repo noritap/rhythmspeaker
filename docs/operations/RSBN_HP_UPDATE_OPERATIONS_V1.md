@@ -91,7 +91,7 @@ YouTube Studio（MacのChromeログイン済みセッション経由）と本番
 
 ### STEP 3｜GitHub更新（変更は最小限、この4点）
 1. `broadcast/data/episodes.json` に新規Episodeを追加（§3 のスキーマどおり）。
-2. `broadcast/data/people.json`: 新規ゲストなら人物を追加し、出演者全員の `episode_ids` に新IDを追記する。人物写真は掲載許可の記録（`portrait_permission_basis`）なしに追加しない。写真がない場合は `portrait_fallback_url` にYouTubeサムネイルを使う最小形（ayako-004 の濱元智行の例）でよい。
+2. `broadcast/data/people.json`: 新規ゲストなら人物を追加し、出演者全員の `episode_ids` を更新する。『あやこの部屋』のゲストには、本人の顔が一目で分かる単独のアップ写真を用意する。掲載を承認されたプロフィール写真、または番組素材からゲストだけを切り出した画像を使い、`portrait_url`、`portrait_source_url`、`portrait_usage_status: VERIFIED`、`portrait_permission_basis` を登録する。番組サムネイル全体はエピソード用の `thumbnail_url` に使う。人物写真の素材や利用根拠が揃っていない場合は作業報告に明記する。
 3. `broadcast/episodes/<episode-id>/index.html` を新規作成（§4 の型）。
 4. `sitemap.xml` に Episode URL を追加。
 - トップページ・番組ページ・人物アーカイブ・テーマ別探索・コーナーは JSON 描画のため手編集しない。
@@ -108,6 +108,8 @@ PRを作成し、既存のマージルール（常時ルール）に従って ma
 - RSBNトップで最新Episodeが表示されること。
 - Episode専用ページが開け、動画埋め込みとチャプターボタンが機能すること。
 - 番組ページの Episode Archive に反映されていること。
+
+- RSBNトップの「TAP PEOPLE」で、新規ゲスト本人のアップ写真が表示され、カードから対象回が開くこと。`g` で実行する場合も同じ確認を行う。
 
 ## 6. 継続運用のトリガー
 
