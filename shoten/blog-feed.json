@@ -1,8 +1,19 @@
 {
   "schema_version": 1,
   "source": "https://rhythmspeaker.hatenablog.com/rss",
-  "updated_at": "2026-12-23T10:41:24.140268+00:00",
+  "updated_at": "2026-12-24T10:49:12.937163+00:00",
   "entries": [
+    {
+      "title": "ごみ袋、45Lで何を見る？ とって・厚さ・自治体の確認メモ",
+      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/24/070000?utm_source=feed",
+      "summary": "こんにちは、リズムタプ太郎です。年末の大掃除の前に、45Lのごみ袋をまとめ買いしたい。けれど「45L」と書いてあれば、どの袋でも同じように使えるのでしょうか。選ぶ前に見たいのは、容量の数字だけではありません。 とって・厚さ・自治体のルールで分ける ごみ袋は、容量ではなく、とっての有無・厚さ・自治体の出し方のルールで分け",
+      "published": "Thu, 24 Dec 2026 07:00:00 +0900",
+      "product_ids": [
+        "RS-P0007",
+        "RS-P0027",
+        "RS-P0037"
+      ]
+    },
     {
       "title": "養生テープ、貼る前に何を見る？ 貼る面と期間の確認メモ",
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/23/070000?utm_source=feed",
@@ -268,13 +279,6 @@
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/11/23/070000?utm_source=feed",
       "summary": "月曜連載｜タプ太郎のガジェット研究所 SpotlightとFinderで保存ファイルを探す。AI生成の説明用イメージです。実物の写真や検証・指導の記録ではありません。 覚えている手がかりで入口を選ぶ 名前の一部が分かる → Spotlight 直近で開いたことを覚えている → Finderの「最近の項目」 こんにちは、",
       "published": "Mon, 23 Nov 2026 07:00:00 +0900",
-      "product_ids": []
-    },
-    {
-      "title": "明日の自分に、手がかりを一つ残す｜タプ太郎の週刊ベスト発見 11月22日号",
-      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/11/22/070000?utm_source=feed",
-      "summary": "日曜連載｜タプ太郎の週刊ベスト発見 明日の自分に手がかりを一つ残す週刊発見。AI生成の説明用イメージです。実物の写真や検証・指導の記録ではありません。 次に迷ったときのために、一つだけ書く 押すキー、見えた動き、鳴った拍、確かめる条件。 こんにちは、リズムタプ太郎です。11月16日から21日の六つの連載には、次に同じ場",
-      "published": "Sun, 22 Nov 2026 07:00:00 +0900",
       "product_ids": []
     }
   ]
