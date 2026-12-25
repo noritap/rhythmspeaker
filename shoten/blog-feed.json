@@ -1,8 +1,18 @@
 {
   "schema_version": 1,
   "source": "https://rhythmspeaker.hatenablog.com/rss",
-  "updated_at": "2026-12-24T10:49:12.937163+00:00",
+  "updated_at": "2026-12-25T10:58:04.853905+00:00",
   "entries": [
+    {
+      "title": "ロボット掃除機、置く前に何を測る？ 直径と集じんの確認メモ",
+      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/25/070000?utm_source=feed",
+      "summary": "こんにちは、リズムタプ太郎です。年末の大掃除の前に、床掃除をロボット掃除機に任せたい。けれど「小さい」と書いてあっても、自分の部屋に置けて、家具のすき間まで入れるかは別問題です。選ぶ前に測りたいのは、吸引力の数字だけではありません。 直径・置き場所・拭き掃除の方式で分ける ロボット掃除機は、吸引力ではなく、本体の直径と",
+      "published": "Fri, 25 Dec 2026 07:00:00 +0900",
+      "product_ids": [
+        "RS-P0001",
+        "RS-P0044"
+      ]
+    },
     {
       "title": "ごみ袋、45Lで何を見る？ とって・厚さ・自治体の確認メモ",
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/12/24/070000?utm_source=feed",
@@ -272,13 +282,6 @@
       "url": "https://rhythmspeaker.hatenablog.com/entry/2026/11/24/070000?utm_source=feed",
       "summary": "火曜連載｜からだの不思議研究室 一歩を三つの場面で見る 立ち止まっている → 動き出す準備 → 片足が床を離れる こんにちは、リズムタプ太郎です。信号待ちから歩き出す瞬間、前へ出た足にはすぐ気づきます。では、その足が床を離れる前には何が起きているのでしょう。立つ状態から歩く状態への切り替えに目を向けてみます。 足が離れ",
       "published": "Tue, 24 Nov 2026 07:00:00 +0900",
-      "product_ids": []
-    },
-    {
-      "title": "Macで保存したファイルが見つからない｜SpotlightとFinderの使い分け",
-      "url": "https://rhythmspeaker.hatenablog.com/entry/2026/11/23/070000?utm_source=feed",
-      "summary": "月曜連載｜タプ太郎のガジェット研究所 SpotlightとFinderで保存ファイルを探す。AI生成の説明用イメージです。実物の写真や検証・指導の記録ではありません。 覚えている手がかりで入口を選ぶ 名前の一部が分かる → Spotlight 直近で開いたことを覚えている → Finderの「最近の項目」 こんにちは、",
-      "published": "Mon, 23 Nov 2026 07:00:00 +0900",
       "product_ids": []
     }
   ]
