@@ -17,6 +17,10 @@ await page.goBack();
 await page.waitForURL(base+'schedule/');
 assert.equal(await canonical.getAttribute('href'),publicRoot+'schedule/');
 console.log('Canonical URLs: direct entry, same-document navigation and Back passed');
+await page.goto(base+'faq/',{waitUntil:'networkidle'});
+const waterQuestion=page.getByText('ウォーターサーバーはありますか？',{exact:true});
+await waterQuestion.press('Enter');
+assert(await page.getByText(/常温の浄水・冷水・お湯・炭酸水に対応/).isVisible());
 // Current rental contract. Select an actual future date without sending a LINE message.
 await page.setViewportSize({width:390,height:850});
 await page.goto(base+'rental/');
