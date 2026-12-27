@@ -17,6 +17,17 @@ await page.goBack();
 await page.waitForURL(base+'schedule/');
 assert.equal(await canonical.getAttribute('href'),publicRoot+'schedule/');
 console.log('Canonical URLs: direct entry, same-document navigation and Back passed');
+// The dispatch page uses the shared menu with its own static content.
+await page.goto(base+'pricing/');
+await page.getByRole('link',{name:/出張レッスン/}).click();
+await page.waitForURL(base+'dispatch/');
+await page.waitForLoadState('networkidle');
+const dispatchHeading = page.getByRole('heading',{level:1,name:'スタジオに来られないなら、タップのほうから伺います。'});
+assert.equal(await dispatchHeading.count(),1);
+await page.getByRole('navigation',{name:'主要メニュー'}).getByRole('link',{name:'料金・通い方',exact:true}).click();
+await page.waitForURL(base+'pricing/');
+await page.goBack({waitUntil:'networkidle'});
+assert.equal(await dispatchHeading.count(),1);
 // Current rental contract. Select an actual future date without sending a LINE message.
 await page.setViewportSize({width:390,height:850});
 await page.goto(base+'rental/');
