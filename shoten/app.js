@@ -1,6 +1,8 @@
 (async () => {
   'use strict';
-  const { products, articles, categories, brand, loadState, features = [] } = await window.SHOTEN_READY;
+  const { products, articles, categories, brand, loadState, features = [], blogReady } = await window.SHOTEN_READY;
+  let blogLoading = true;
+  let routeWaitingForBlog = false;
   const main = document.querySelector('#main');
   const dialog = document.querySelector('#compare-dialog');
   const $ = s => document.querySelector(s);
@@ -211,7 +213,8 @@
     return `<aside class="journal-update-strip" aria-label="最新の読みもの"><span class="journal-update-label">最新公開</span><span class="journal-update-date">${esc(date||'公開済み')}</span><a class="journal-update-title" target="_blank" rel="noopener noreferrer" href="${esc(article.externalUrl)}">${esc(article.title)}</a><a class="journal-update-more" href="#/articles">全${total}記事 →</a></aside>`;
   }
   function listingMarkup(home=false) {
-    const heading = home ? homeHeroMarkup()+journalTopStrip() : `<div class="section-head"><div><p class="eyebrow">THE GOOD PICKS</p><h1>暮らしに合う、ひとつを。</h1></div><p>気になるものを見つけて、<br>違いをくらべてみよう。</p></div>${searchMarkup()}`;
+    const heading = home ? homeHeroMarkup()+(blogLoading
+      ? '<template id="pending-journal-strip"></template>' : journalTopStrip()) : `<div class="section-head"><div><p class="eyebrow">THE GOOD PICKS</p><h1>暮らしに合う、ひとつを。</h1></div><p>気になるものを見つけて、<br>違いをくらべてみよう。</p></div>${searchMarkup()}`;
     const selection = home ? `<div class="selection-head"><div><p class="eyebrow">EDITOR’S SELECTION</p><h2>毎日使うものから探す</h2></div><a class="selection-guide" href="#/about">${avatar}<span>案内役 <strong>リズムタプ太郎</strong></span><span aria-hidden="true">↗</span></a></div>` : '';
     return `<section class="catalog section${home?' home-catalog':''}" id="catalog">${heading}${home ? featuresMarkup() : ''}${selection}<div class="category-tabs" role="group" aria-label="商品カテゴリ"><button data-action="category" data-category="all" aria-pressed="${filter.category==='all'}" class="${filter.category==='all'?'active':''}">すべて <small>${products.length}</small></button>${categories.filter(c=>products.some(p=>p.category===c.id)).map(c=>`<button data-action="category" data-category="${c.id}" aria-pressed="${filter.category===c.id}" class="${filter.category===c.id?'active':''}">${lineIcon(c.icon)}${c.name}<small>${products.filter(p=>p.category===c.id).length}</small></button>`).join('')}</div><div class="filter-row"><div class="result-count" id="result-count" role="status" aria-live="polite"></div><div class="selects" ${products.length<=1?'hidden':''}><label>小分類 <select id="subcategory-filter"></select></label><label>目的 <select id="purpose-filter"><option value="all">すべての目的</option><option value="time">家事の時短</option><option value="focus">集中したい</option><option value="carry">外出・備え</option></select></label><label><span class="sr-only">並び順</span><select id="sort-filter"><option value="editor">日用品を優先</option><option value="name">商品名順</option></select></label></div></div><div id="active-filters"></div><div class="product-grid" id="product-grid"></div><p id="show-all-products" hidden><a class="button outline" href="#/products">全${products.length}商品を見る ${arrow}</a></p><div id="matching-articles"></div><p class="catalog-footnote">掲載内容はメーカー公表仕様をもとにした紹介です。実機レビュー・販売ランキングではありません。<br>商品ごとの確認日はカードと詳細に記載しています。掲載画像は利用条件を確認した素材です。</p></section>`;
   }
@@ -223,12 +226,17 @@
     const d = new Date(value);
     return Number.isNaN(d.getTime()) ? '' : new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
   };
-  function home() {
+  function homeJournalMarkup() {
     const latest=latestBlog();
     const recommended=articles.filter(x=>!x.externalUrl && x.feature).slice(0,latest?2:3);
     const displayed=latest?[latest,...recommended]:recommended;
     const updated=latest?readableDate(latest.last_checked_at):'';
-    main.innerHTML=`${listingMarkup(true)}<section class="journal section magazine-journal" aria-labelledby="journal-latest-title"><div class="section-head"><div><p class="eyebrow">THE STORE JOURNAL ／ 最新の読みもの</p><h2 id="journal-latest-title">新着記事と、お買いもののヒント。</h2><p class="journal-freshness">${latest?`<span class="journal-new-label">最新記事</span> ${esc(updated||'公開済み')} 更新`:'商店のおすすめ記事'} <span class="journal-article-total">全${articles.length}記事</span></p></div><a class="text-link" href="#/articles">すべての読みものを見る ${arrow}</a></div><div class="article-grid magazine-grid journal-latest-grid">${displayed.map((item,i)=>articleCard(item,i===0&&!!latest)).join('')}</div><p class="journal-read-more"><a href="#/articles">過去の記事や商品の選び方を見る ${arrow}</a></p></section>${refreshedPicksMarkup()}<section class="guide-band"><div class="guide-band-symbol">${avatar}</div><div><p class="eyebrow">CURATED BY RHYTHM TAP TARO</p><h2>「いいかも」の、その先まで。</h2><p>いいところも、気になるところも。<br>自分に合う理由を見つけるお手伝いをします。</p></div><a href="#/about" class="button outline">この商店について ${arrow}</a></section>`;
+    return `<section class="journal section magazine-journal" aria-labelledby="journal-latest-title"><div class="section-head"><div><p class="eyebrow">THE STORE JOURNAL ／ 最新の読みもの</p><h2 id="journal-latest-title">新着記事と、お買いもののヒント。</h2><p class="journal-freshness">${latest?`<span class="journal-new-label">最新記事</span> ${esc(updated||'公開済み')} 更新`:'商店のおすすめ記事'} <span class="journal-article-total">全${articles.length}記事</span></p></div><a class="text-link" href="#/articles">すべての読みものを見る ${arrow}</a></div><div class="article-grid magazine-grid journal-latest-grid">${displayed.map((item,i)=>articleCard(item,i===0&&!!latest)).join('')}</div><p class="journal-read-more"><a href="#/articles">過去の記事や商品の選び方を見る ${arrow}</a></p></section>`;
+  }
+  function home() {
+    const journal = blogLoading
+      ? '<template id="pending-home-journal"></template>' : homeJournalMarkup();
+    main.innerHTML=`${listingMarkup(true)}${journal}${refreshedPicksMarkup()}<section class="guide-band"><div class="guide-band-symbol">${avatar}</div><div><p class="eyebrow">CURATED BY RHYTHM TAP TARO</p><h2>「いいかも」の、その先まで。</h2><p>いいところも、気になるところも。<br>自分に合う理由を見つけるお手伝いをします。</p></div><a href="#/about" class="button outline">この商店について ${arrow}</a></section>`;
     setupListing();
   }
   function setupSubcategories() {
@@ -268,14 +276,17 @@
     $('#result-count').innerHTML=`<strong>${items.length}</strong> <span>${preview?`件を表示（全${matches.length}件）`:`件の商品 ／ 全${products.length}件`}</span>`;
     $('#product-grid').innerHTML=items.length?items.map((p)=>productCard(p,products.indexOf(p))).join(''):`<div class="empty-state"><span aria-hidden="true">⌕</span>${loadState==='ERROR'?'<h3>商品データを読み込めませんでした。</h3><p>時間をおいて、ページを再読み込みしてください。</p>':products.length?'<h3>ぴったりの条件が見つかりませんでした。</h3><p>キーワードを短くするか、条件を変えてみてください。</p><button class="button dark" data-action="reset-filters">条件をリセット</button>':'<h3>商品掲載の準備中です。</h3><p>道具選びのヒントは、読みものからご覧いただけます。</p><a class="button dark" href="#/articles">読みものを見る</a>'}</div>`;
     $('#show-all-products').hidden=!preview||matches.length<=items.length;
+    drawMatchingArticles();
+    const active=filter.q||filter.category!=='all'||filter.purpose!=='all'||filter.subcategory!=='all'||filter.sort!=='editor';
+    $('#active-filters').innerHTML=active?`<div class="active-filter-label"><span>絞り込み中${filter.q?'：'+esc(filter.q):''}</span><button data-action="reset-filters">すべて解除 ×</button></div>`:'';
+  }
+  function drawMatchingArticles() {
     const related=$('#matching-articles');
-    if(related) {
+    if(related && !blogLoading) {
       const terms=searchTerms(filter.q);
       const matches=terms.length?articles.filter(a=>(filter.category==='all'||a.category===filter.category)&&terms.every(t=>normalize(articleText(a)).includes(t))):[];
       related.innerHTML=terms.length?`<section class="search-reading"><h2>同じキーワードの読みもの <small>${matches.length}件</small></h2>${matches.length?matches.map(a=>`<a href="${a.externalUrl?esc(a.externalUrl):`#/article/${a.id}`}"${a.externalUrl?' target="_blank" rel="noopener noreferrer"':''}><span>${esc(a.type)}</span><b>${esc(a.title.replace('\n',''))}</b><span aria-hidden="true">→</span></a>`).join(''):'<p>一致する記事はありません。別のキーワードでも探せます。</p>'}<a class="text-link" href="#/articles?q=${encodeURIComponent(filter.q)}">読みものを検索する →</a></section>`:'';
     }
-    const active=filter.q||filter.category!=='all'||filter.purpose!=='all'||filter.subcategory!=='all'||filter.sort!=='editor';
-    $('#active-filters').innerHTML=active?`<div class="active-filter-label"><span>絞り込み中${filter.q?'：'+esc(filter.q):''}</span><button data-action="reset-filters">すべて解除 ×</button></div>`:'';
   }
   function syncFilters() {
     const params=new URLSearchParams();
@@ -397,6 +408,11 @@
     if(dialog.open)dialog.close();
     const [path,query='']=(location.hash.slice(1)||'/').split('?');
     const parts=path.split('/').filter(Boolean);const params=new URLSearchParams(query);
+    routeWaitingForBlog = blogLoading && parts.length > 0 && parts[0] !== 'products';
+    if (routeWaitingForBlog) {
+      main.replaceChildren();
+      return;
+    }
     let title='暮らしに、いいリズムを。';setNav(parts[0]==='product'?'products':parts[0]==='article'?'articles':parts[0]);
     if (!parts.length || parts[0]==='products') {
       filter={q:params.get('q')||'',category:categories.some(c=>c.id===params.get('category'))?params.get('category'):'all',subcategory:categories.flatMap(c=>c.children).some(c=>c.id===params.get('subcategory'))?params.get('subcategory'):'all',verified:params.get('verified')==='verified'?'verified':'all',purpose:['time','focus','carry'].includes(params.get('purpose'))?params.get('purpose'):'all',sort:params.get('sort')==='name'?'name':'editor'};
@@ -426,6 +442,18 @@
       case 'article-section':document.getElementById(b.dataset.section)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});break;
       case 'compare-pair':compare=b.dataset.ids.split(',').filter(id=>byId(id)).slice(0,3);try{localStorage.setItem('rs-shop-compare-v1',JSON.stringify(compare));}catch(_){}updateCompare();openCompare(b);break;
     }
+  });
+  blogReady.then(() => {
+    blogLoading = false;
+    if (routeWaitingForBlog) {
+      route();
+      return;
+    }
+    const journalStrip = $('#pending-journal-strip');
+    const homeJournal = $('#pending-home-journal');
+    if (journalStrip) journalStrip.outerHTML = journalTopStrip();
+    if (homeJournal) homeJournal.outerHTML = homeJournalMarkup();
+    drawMatchingArticles();
   });
   window.addEventListener('hashchange',route);
   route();
